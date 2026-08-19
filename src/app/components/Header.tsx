@@ -27,14 +27,14 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background">
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        <a href="#hero" className="hover:opacity-75 transition-opacity">
+        <a href="#hero" className="hover:opacity-75 transition-opacity shrink-0">
           <img src={logoSvg} alt="Logo" className="h-7 w-auto" />
         </a>
 
         {/* Nav links (Desktop) */}
-        <nav className="hidden lg:flex gap-3 xl:gap-6">
+        <nav className="hidden lg:flex gap-1 xl:gap-2">
           {links.map(link => (
-            <a key={link.id} href={`#${link.id}`} className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3">
+            <a key={link.id} href={`#${link.id}`} className="text-xs tracking-tight font-semibold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-1.5 xl:px-2">
               {language === "en" ? link.en : link.ka}
             </a>
           ))}
