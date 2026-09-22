@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 // Use whatever logo path is correct; assuming Antigravity.svg or logo.svg
@@ -10,19 +11,41 @@ interface HeaderProps {
   setIsMobileMenuOpen: (val: boolean) => void;
 }
 
+const links = [
+  { id: "about", en: "About", ka: "შესახებ" },
+  { id: "projects", en: "Selected Works", ka: "გამორჩეული ნამუშევრები" },
+  { id: "experience", en: "Career Roadmap", ka: "კარიერული გზამკვლევი" },
+  { id: "skills", en: "Skills & Tools", ka: "უნარები და ინსტრუმენტები" },
+  { id: "education", en: "Education & Languages", ka: "განათლება და ენები" },
+  { id: "expertise", en: "What I Do", ka: "რას ვაკეთებ" },
+  { id: "contact", en: "Contact", ka: "კონტაქტი" },
+];
+
 export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobileMenuOpen }: HeaderProps) {
   const { language, toggleLanguage } = useLanguage();
+  const [activeId, setActiveId] = useState<string>("about");
 
-  const links = [
-    { id: "about", en: "About", ka: "შესახებ" },
-    { id: "projects", en: "Selected Works", ka: "გამორჩეული ნამუშევრები" },
-    { id: "experience", en: "Career Roadmap", ka: "კარიერული გზამკვლევი" },
-    { id: "skills", en: "Skills & Tools", ka: "უნარები და ინსტრუმენტები" },
-    { id: "education", en: "Education & Languages", ka: "განათლება და ენები" },
-    { id: "expertise", en: "What I Do", ka: "რას ვაკეთებ" },
-    // { id: "testimonials", en: "Applause Corner", ka: "გამოხმაურებები" },
-    { id: "contact", en: "Contact", ka: "კონტაქტი" },
-  ];
+  // Scroll spy so assistive tech knows which section is in view, not just
+  // sighted users. "about" lives inside the hero section.
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.getElementById(l.id === "about" ? "hero" : l.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        setActiveId(visible.target.id === "hero" ? "about" : visible.target.id);
+      },
+      { rootMargin: "-64px 0px -55% 0px", threshold: [0.1, 0.3, 0.6] }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background">
@@ -34,7 +57,14 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
         {/* Nav links (Desktop) */}
         <nav className="hidden lg:flex gap-1 xl:gap-2">
           {links.map(link => (
-            <a key={link.id} href={`#${link.id}`} className="text-xs tracking-tight font-semibold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-1.5 xl:px-2">
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              aria-current={activeId === link.id ? "location" : undefined}
+              className={`text-xs tracking-tight font-semibold transition-colors whitespace-nowrap min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-1.5 xl:px-2 ${
+                activeId === link.id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
               {language === "en" ? link.en : link.ka}
             </a>
           ))}
@@ -77,7 +107,12 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
       >
         <nav className="flex flex-col items-center justify-center pt-10 pb-28 px-6 gap-6" onClick={() => setIsMobileMenuOpen(false)}>
           {links.map(link => (
-            <a key={link.id} href={`#${link.id}`} className="text-xl md:text-2xl font-bold text-foreground hover:text-muted-foreground transition-colors text-center w-full">
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              aria-current={activeId === link.id ? "location" : undefined}
+              className="text-xl md:text-2xl font-bold text-foreground hover:text-muted-foreground transition-colors text-center w-full"
+            >
               {language === "en" ? link.en : link.ka}
             </a>
           ))}

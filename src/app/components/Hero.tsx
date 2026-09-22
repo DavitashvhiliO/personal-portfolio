@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Download, ArrowDown, ChevronDown } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations/translations";
-import { m, Marquee } from "../utils";
+import { Marquee } from "../utils";
 
 // New Profile Image
 import profileImage from "@/assets/profile_img.webp";
@@ -20,27 +20,21 @@ interface HeroProps {
 export function Hero({ isDarkMode = true }: HeroProps) {
   const { language, data } = useLanguage();
   const t = translations[language as keyof typeof translations];
-  const [isFading, setIsFading] = useState(false);
-  const [index, setIndex] = useState(0);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownButtonRef = useRef<HTMLButtonElement>(null);
 
-  const list = [
-    { name: language === "en" ? "Otar Davitashvili" : m("ოთარ დავითაშვილი"), role: language === "en" ? "UI/UX Designer" : "UI/UX დიზაინერი" },
-    { name: language === "en" ? "Stitch" : "Stitch", role: language === "en" ? "Founder" : "დამფუძნებელი" },
-    { name: language === "en" ? "Wolt" : "Wolt", role: language === "en" ? "Courier Partner" : "კურიერი პარტნიორი" },
-    { name: language === "en" ? "Tbilisi State University" : m("თბილისის სახელმწიფო უნივერსიტეტი"), role: language === "en" ? "Sociology" : "სოციოლოგია" },
-  ];
-
+  // Close the resume dropdown on Escape and return focus to its trigger.
   useEffect(() => {
-    const timer = setInterval(() => {
-      setIsFading(true);
-      setTimeout(() => {
-        setIndex((prev) => (prev + 1) % list.length);
-        setIsFading(false);
-      }, 200);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, [list.length]);
+    if (!isDropdownOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      setIsDropdownOpen(false);
+      dropdownButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isDropdownOpen]);
 
   return (
     <section id="hero" className="min-h-screen lg:h-screen pt-24 pb-4 flex flex-col justify-between relative overflow-hidden bg-background">
@@ -68,8 +62,9 @@ export function Hero({ isDarkMode = true }: HeroProps) {
                 <div className="relative inline-block w-full sm:w-auto z-50">
                   <button
                     id="resume-dropdown-button"
+                    ref={dropdownButtonRef}
+                    type="button"
                     aria-expanded={isDropdownOpen}
-                    aria-haspopup="true"
                     aria-controls="resume-dropdown-menu"
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     className="inline-flex items-center gap-2.5 border-2 border-foreground px-5 py-3 text-sm hover:bg-foreground hover:text-background transition-all duration-300 w-full justify-center"
@@ -86,36 +81,31 @@ export function Hero({ isDarkMode = true }: HeroProps) {
                         onClick={() => setIsDropdownOpen(false)}
                         aria-hidden="true"
                       />
-                      <div 
+                      <div
                         id="resume-dropdown-menu"
-                        role="menu"
                         aria-labelledby="resume-dropdown-button"
                         className="absolute left-0 bottom-full mb-2 lg:bottom-auto lg:top-full lg:mt-2 w-full bg-white dark:bg-black border border-border shadow-2xl z-[100] flex flex-col p-1 animate-in fade-in lg:slide-in-from-top-2 slide-in-from-bottom-2"
                       >
                         <a 
                           href={resumeEnDark} download onClick={() => setIsDropdownOpen(false)}
-                          role="menuitem"
                           className="px-4 py-3 text-[13px] font-medium text-foreground hover:bg-muted transition-colors text-left"
                         >
                           {language === "en" ? "English - Dark Theme" : "ინგლისური (მუქი თემა)"}
                         </a>
                         <a 
                           href={resumeEnLight} download onClick={() => setIsDropdownOpen(false)}
-                          role="menuitem"
                           className="px-4 py-3 text-[13px] font-medium text-foreground hover:bg-muted transition-colors text-left"
                         >
                           {language === "en" ? "English - Light Theme" : "ინგლისური (ღია თემა)"}
                         </a>
                         <a 
                           href={resumeKaDark} download onClick={() => setIsDropdownOpen(false)}
-                          role="menuitem"
                           className="px-4 py-3 text-[13px] font-medium text-foreground hover:bg-muted transition-colors text-left"
                         >
                           {language === "en" ? "Georgian - Dark Theme" : "ქართული (მუქი თემა)"}
                         </a>
                         <a 
                           href={resumeKaLight} download onClick={() => setIsDropdownOpen(false)}
-                          role="menuitem"
                           className="px-4 py-3 text-[13px] font-medium text-foreground hover:bg-muted transition-colors text-left"
                         >
                           {language === "en" ? "Georgian - Light Theme" : "ქართული (ღია თემა)"}

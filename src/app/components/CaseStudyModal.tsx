@@ -19,7 +19,7 @@ export function CaseStudyModal({ isOpen, onClose, data, isDarkMode }: CaseStudyM
   if (!data) return null;
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={isOpen} onOpenChange={(open: boolean) => !open && onClose()}>
         <DialogContent className="max-w-4xl h-[85vh] p-0 overflow-hidden flex flex-col bg-background border-border text-foreground">
         <DialogHeader className="p-6 pb-4 border-b border-border">
           <DialogTitle className="text-2xl font-bold font-display">

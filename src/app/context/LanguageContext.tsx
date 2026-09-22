@@ -52,16 +52,21 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (el) el.setAttribute('content', content);
       };
       
+      const absoluteUrl = `https://otardavitashvili.com${newPath}`;
+
       updateMeta('meta[name="title"]', titleStr);
       updateMeta('meta[name="description"]', descStr);
       updateMeta('meta[property="og:title"]', titleStr);
       updateMeta('meta[property="og:description"]', descStr);
+      updateMeta('meta[property="og:url"]', absoluteUrl);
+      updateMeta('meta[property="og:locale"]', language === 'ka' ? 'ka_GE' : 'en_US');
       updateMeta('meta[property="twitter:title"]', titleStr);
       updateMeta('meta[property="twitter:description"]', descStr);
-      
+      updateMeta('meta[property="twitter:url"]', absoluteUrl);
+
       const canonical = document.querySelector('link[rel="canonical"]');
       if (canonical) {
-        canonical.setAttribute('href', `https://otardavitashvili.com${newPath}`);
+        canonical.setAttribute('href', absoluteUrl);
       }
     }
   }, [language]);

@@ -20,3 +20,17 @@ This is a modern, bilingual (KA/EN), responsive web portfolio built with React, 
    \`\`\`bash
    npm run dev
    \`\`\`
+
+3. Type-check and build for production:
+   \`\`\`bash
+   npm run build
+   \`\`\`
+   `build` runs `tsc --noEmit` first, so a type error or an import that points at
+   a missing file fails the build instead of slipping through to deploy.
+
+## Routing
+
+The app is a single-page build served by Vercel. `vercel.json` rewrites every
+path to `index.html`, and the language provider owns `/en` and `/ka`, keeping
+`<html lang>`, the document title, description, canonical and Open Graph tags
+in sync with the active locale.

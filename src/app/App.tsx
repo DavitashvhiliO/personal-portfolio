@@ -1,10 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import "@/styles/smooth-scroll.css";
 import "@/styles/fonts.css";
-import { Download, ExternalLink, Mail, Phone, MapPin, Copy, Check, Sun, Moon, ArrowDown, Menu, X } from "lucide-react";
 import Lenis from "lenis";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
-import { translations } from "./translations/translations";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { ProjectsSection } from "./components/ProjectsSection";
@@ -12,70 +10,13 @@ import { ExperienceSection } from "./components/ExperienceSection";
 import { SkillsSection } from "./components/SkillsSection";
 import { EducationSection } from "./components/EducationSection";
 import { ExpertiseSection } from "./components/ExpertiseSection";
-import { TestimonialsSection } from "./components/TestimonialsSection";
 import { FooterSection } from "./components/FooterSection";
 
 import { CaseStudyModal } from "./components/CaseStudyModal";
 import type { WorkExperience, FeaturedProject } from "./types";
-import profileImage from "@/assets/profile_2.jpg";
-import logoSvg from "@/assets/logo.svg";
-
-// Tool Icons
-import FigmaIcon from "@/assets/tools_logos/Figma.svg";
-import AdobeCCIcon from "@/assets/tools_logos/Adobe_Creative_Cloud.svg";
-import MiroIcon from "@/assets/tools_logos/Miro.svg";
-import FramerBlackIcon from "@/assets/tools_logos/Framer_Black.svg";
-import ProtoPieIcon from "@/assets/tools_logos/ProtoPie.svg";
-import MetaIcon from "@/assets/tools_logos/Meta Business Suite.svg";
-import GoogleAdsIcon from "@/assets/tools_logos/Google Ads.svg";
-import GoogleAnalyticsIcon from "@/assets/tools_logos/Google Analytics.svg";
-import HTMLIcon from "@/assets/tools_logos/HTML5.svg";
-import CSSIcon from "@/assets/tools_logos/CSS3.svg";
-import TailwindIcon from "@/assets/tools_logos/Tailwind.svg";
-import BootstrapIcon from "@/assets/tools_logos/Bootstrap.svg";
-import JavascriptIcon from "@/assets/tools_logos/Javascript.svg";
-import ClaudeIcon from "@/assets/tools_logos/Claude.svg";
-import GeminiIcon from "@/assets/tools_logos/Gemini.svg";
-import GoogleAIStudioIcon from "@/assets/tools_logos/Google AI Studio.svg";
-import AntigravityIcon from "@/assets/tools_logos/Antigravity.svg";
-import StitchIcon from "@/assets/tools_logos/Stitch.svg";
-import LovableIcon from "@/assets/tools_logos/Lovable.svg";
-import BoltIcon from "@/assets/tools_logos/Bolt.svg";
-import JiraIcon from "@/assets/tools_logos/Jira.svg";
-import TrelloIcon from "@/assets/tools_logos/Trello.svg";
-import MicrosoftOfficeIcon from "@/assets/tools_logos/Microsoft Office.svg";
-import GoogleWorkspaceIcon from "@/assets/tools_logos/Google Workspace.svg";
-
-// Simple Live Clock Component (Tbilisi GMT+4 time)
-function LiveClock() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      // Tbilisi is UTC+4. Calculate UTC and add 4 hours.
-      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-      const tbilisi = new Date(utc + 3600000 * 4);
-      const hours = String(tbilisi.getHours()).padStart(2, "0");
-      const minutes = String(tbilisi.getMinutes()).padStart(2, "0");
-      const seconds = String(tbilisi.getSeconds()).padStart(2, "0");
-      setTime(`${hours}:${minutes}:${seconds}`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-  return <span className=" tracking-wider tabular-nums">{time}</span>;
-}
-
-// Counting animation utility for Metric Marvels
-
-
-// Global Georgian Mtavruli Unicode mapper
-
 
 function ResumeContent() {
-  const { language, setLanguage, toggleLanguage, data, isLoadingData } = useLanguage();
-  const t = translations[language];
+  const { language, isLoadingData } = useLanguage();
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== "undefined") {
@@ -114,23 +55,6 @@ function ResumeContent() {
     mediaQuery.addEventListener("change", handler);
     return () => mediaQuery.removeEventListener("change", handler);
   }, []);
-
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
-
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText("davitashviliotari@gmail.com");
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const handleCopyPhone = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText("+995599711037");
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
-  };
 
   useEffect(() => {
     const target = { x: -100, y: -100 };
@@ -249,13 +173,14 @@ function ResumeContent() {
   useEffect(() => {
     if (!showContent || isLoadingData) return;
     const targets = document.querySelectorAll(".reveal");
+    // Reveal once and stay revealed — re-hiding on scroll-out made content
+    // re-animate (and briefly sit at low contrast) on every pass.
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-          } else {
-            entry.target.classList.remove("is-visible");
+            io.unobserve(entry.target);
           }
         });
       },
@@ -273,12 +198,6 @@ function ResumeContent() {
       clearTimeout(timer);
     };
   }, [showContent, language, isLoadingData]);
-
-  // Map database elements
-  const experiences = data?.workExperience || [];
-  const projects = data?.featuredProjects || [];
-  const featured = projects[0];
-  const selectedList = projects.slice(1);
 
   return (
     <div className={`min-h-screen flex flex-col overflow-x-hidden transition-colors duration-500 ${isDarkMode ? "bg-background text-foreground" : "bg-white text-black"}`}>
@@ -352,7 +271,7 @@ function ResumeContent() {
         <SkillsSection isDarkMode={isDarkMode} />
         <EducationSection />
         <ExpertiseSection />
-        {/* <TestimonialsSection /> */}
+
       </main>
       
       <FooterSection />

@@ -1,11 +1,14 @@
+import type { Dispatch, SetStateAction } from "react";
 import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../translations/translations";
-import { m } from "../utils";
-import mockupImg from "@/assets/profile_2.jpg";
+import type { WorkExperience, FeaturedProject } from "../types";
 
-export function ProjectsSection({ setSelectedCaseStudy }: { setSelectedCaseStudy: any }) {
+interface ProjectsSectionProps {
+  /** Reserved for when case studies go live; the cards are disabled until then. */
+  setSelectedCaseStudy: Dispatch<SetStateAction<WorkExperience | FeaturedProject | null>>;
+}
+
+export function ProjectsSection({ setSelectedCaseStudy: _setSelectedCaseStudy }: ProjectsSectionProps) {
   const { language, data } = useLanguage();
-  const t = translations[language];
   const projects = data?.featuredProjects || [];
 
   return (
@@ -19,17 +22,7 @@ export function ProjectsSection({ setSelectedCaseStudy }: { setSelectedCaseStudy
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-            {projects.map((project, index) => {
-              const placeholderImages = [
-                "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
-              ];
-              const mockupImg = placeholderImages[index % placeholderImages.length];
-
+            {projects.map((project) => {
               // Define status badge styling
               let badgeClass = "bg-emerald-600 text-white";
               if (project.status === "Optimizing" || project.status === "მიმდინარეობს გაუმჯობესება") {
@@ -45,11 +38,12 @@ export function ProjectsSection({ setSelectedCaseStudy }: { setSelectedCaseStudy
                   >
                     {/* Image Top */}
                     <div className="w-full aspect-video relative overflow-hidden bg-muted shrink-0">
-                      <img 
-                        src={project.image || mockupImg} 
-                        alt={project.company} 
+                      <img
+                        src={project.image}
+                        alt={project.company}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
                       {/* Status Badge */}
                       {project.status && (
