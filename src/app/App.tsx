@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import "@/styles/smooth-scroll.css";
-import "@/styles/fonts.css";
 import Lenis from "lenis";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import { Header } from "./components/Header";
@@ -12,11 +10,8 @@ import { EducationSection } from "./components/EducationSection";
 import { ExpertiseSection } from "./components/ExpertiseSection";
 import { FooterSection } from "./components/FooterSection";
 
-import { CaseStudyModal } from "./components/CaseStudyModal";
-import type { WorkExperience, FeaturedProject } from "./types";
-
 function ResumeContent() {
-  const { language, isLoadingData } = useLanguage();
+  const { language } = useLanguage();
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== "undefined") {
@@ -24,23 +19,26 @@ function ResumeContent() {
     }
     return true;
   });
+
   const [isLoading, setIsLoading] = useState(() => {
     if (typeof window !== "undefined") return !sessionStorage.getItem("visited");
     return true;
   });
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<WorkExperience | FeaturedProject | null>(null);
+
   const [loadingProgress, setLoadingProgress] = useState(() => {
     if (typeof window !== "undefined" && sessionStorage.getItem("visited")) return 100;
     return 0;
   });
+
   const [showContent, setShowContent] = useState(() => {
     if (typeof window !== "undefined") return !!sessionStorage.getItem("visited");
     return false;
   });
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [cursorVariant, setCursorVariant] = useState<"default" | "interactive">("default");
-  
+
   const [reduceMotion, setReduceMotion] = useState(() => {
     if (typeof window !== "undefined") {
       return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,7 +86,6 @@ function ResumeContent() {
     };
   }, []);
 
-  // Hide loader after 400ms max
   useEffect(() => {
     if (!isLoading) return;
     const timer = setTimeout(() => {
@@ -99,7 +96,6 @@ function ResumeContent() {
     return () => clearTimeout(timer);
   }, [isLoading]);
 
-  // Update loading progress
   useEffect(() => {
     if (!isLoading) return;
     const duration = 400;
@@ -111,28 +107,22 @@ function ResumeContent() {
           clearInterval(progressInterval);
           return 100;
         }
-        return prev + (100 / steps);
+        return prev + 100 / steps;
       });
     }, interval);
     return () => clearInterval(progressInterval);
   }, [isLoading]);
 
-  // Toggle local class
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", isDarkMode);
   }, [isDarkMode]);
 
-  // Lenis smooth scroll
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = new Lenis({
       duration: 1.5,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: !reduceMotion,
+      smoothWheel: !prefersReducedMotion,
       lerp: 0.08,
     });
     let rafId = 0;
@@ -148,14 +138,14 @@ function ResumeContent() {
       if (!link) return;
       const href = link.getAttribute("href");
       if (!href || href === "#") return;
-      
+
       let targetId = href.substring(1);
       if (targetId === "about") targetId = "hero";
-      
+
       const targetEl = document.getElementById(targetId);
       if (!targetEl) return;
       e.preventDefault();
-      
+
       const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = elementPosition - 64;
       lenis.scrollTo(offsetPosition, { duration: 1.2 });
@@ -169,12 +159,9 @@ function ResumeContent() {
     };
   }, []);
 
-  // Reveal scroll observer
   useEffect(() => {
-    if (!showContent || isLoadingData) return;
+    if (!showContent) return;
     const targets = document.querySelectorAll(".reveal");
-    // Reveal once and stay revealed — re-hiding on scroll-out made content
-    // re-animate (and briefly sit at low contrast) on every pass.
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -188,23 +175,25 @@ function ResumeContent() {
     );
     targets.forEach((el) => io.observe(el));
 
-    // Dispatch resize to fix Lenis scroll bounds if text height changed
     const timer = setTimeout(() => {
-      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event("resize"));
     }, 150);
 
     return () => {
       io.disconnect();
       clearTimeout(timer);
     };
-  }, [showContent, language, isLoadingData]);
+  }, [showContent, language]);
 
   return (
-    <div className={`min-h-screen flex flex-col overflow-x-hidden transition-colors duration-500 ${isDarkMode ? "bg-background text-foreground" : "bg-white text-black"}`}>
-      
+    <div
+      className={`min-h-screen flex flex-col overflow-x-hidden transition-colors duration-500 ${
+        isDarkMode ? "bg-background text-foreground" : "bg-white text-black"
+      }`}
+    >
       {/* Skip to Main Content Link */}
-      <a 
-        href="#main-content" 
+      <a
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-[300] focus:px-6 focus:py-3 focus:bg-foreground focus:text-background top-0 left-0 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground transition-all rounded-br-lg"
       >
         {language === "en" ? "Skip to main content" : "მთავარ კონტენტზე გადასვლა"}
@@ -223,7 +212,12 @@ function ResumeContent() {
               height: cursorVariant === "interactive" ? 44 : 20,
               transform: "translate(-50%, -50%)",
               border: isDarkMode ? "1px solid rgba(255, 255, 255, 0.75)" : "1px solid rgba(0, 0, 0, 0.75)",
-              background: cursorVariant === "interactive" ? (isDarkMode ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.06)") : "transparent",
+              background:
+                cursorVariant === "interactive"
+                  ? isDarkMode
+                    ? "rgba(255,255,255,0.12)"
+                    : "rgba(0,0,0,0.06)"
+                  : "transparent",
             }}
           />
           <div
@@ -243,10 +237,10 @@ function ResumeContent() {
       )}
 
       {/* Loading Screen */}
-      {(isLoading || isLoadingData) && (
+      {isLoading && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background">
           <div className="flex flex-col items-center gap-6 w-72">
-            <span className="text-4xl  font-semibold tracking-wide tabular-nums text-foreground">
+            <span className="text-4xl font-semibold tracking-wide tabular-nums text-foreground">
               {loadingProgress}%
             </span>
             <div className="w-full h-[1px] bg-border overflow-hidden">
@@ -259,31 +253,23 @@ function ResumeContent() {
         </div>
       )}
 
-      {/* FIXED HEADER */}
-            <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
+      <Header
+        isDarkMode={isDarkMode}
+        setIsDarkMode={setIsDarkMode}
+        isMobileMenuOpen={isMobileMenuOpen}
+        setIsMobileMenuOpen={setIsMobileMenuOpen}
+      />
 
-
-      {/* HERO & ABOUT ME SECTION */}
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Hero isDarkMode={isDarkMode} />
-        <ProjectsSection setSelectedCaseStudy={setSelectedCaseStudy} />
+        <Hero />
+        <ProjectsSection />
         <ExperienceSection />
         <SkillsSection isDarkMode={isDarkMode} />
         <EducationSection />
         <ExpertiseSection />
-
       </main>
-      
+
       <FooterSection />
-
-
-      {/* Case Study Modal */}
-      <CaseStudyModal
-        isOpen={!!selectedCaseStudy}
-        onClose={() => setSelectedCaseStudy(null)}
-        data={selectedCaseStudy}
-        isDarkMode={isDarkMode}
-      />
     </div>
   );
 }
@@ -295,4 +281,3 @@ export default function App() {
     </LanguageProvider>
   );
 }
-

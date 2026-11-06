@@ -6,19 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:nocheck": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "1.1.6",
-    "@radix-ui/react-scroll-area": "1.2.3",
-    "clsx": "2.1.1",
     "lenis": "^1.3.23",
     "lucide-react": "0.487.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "tailwind-merge": "3.2.0",
     "tw-animate-css": "1.3.8"
   },
   "devDependencies": {

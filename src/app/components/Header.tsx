@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-// Use whatever logo path is correct; assuming Antigravity.svg or logo.svg
 import logoSvg from "@/assets/logo.svg";
 
 interface HeaderProps {
@@ -25,8 +24,6 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
   const { language, toggleLanguage } = useLanguage();
   const [activeId, setActiveId] = useState<string>("about");
 
-  // Scroll spy so assistive tech knows which section is in view, not just
-  // sighted users. "about" lives inside the hero section.
   useEffect(() => {
     const sections = links
       .map((l) => document.getElementById(l.id === "about" ? "hero" : l.id))
@@ -56,7 +53,7 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
 
         {/* Nav links (Desktop) */}
         <nav className="hidden lg:flex gap-1 xl:gap-2">
-          {links.map(link => (
+          {links.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
@@ -72,7 +69,6 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
 
         {/* Controls */}
         <div className="flex items-center gap-2 md:gap-4 shrink-0">
-          {/* Language Toggle */}
           <button
             onClick={toggleLanguage}
             className="min-h-[44px] min-w-[44px] px-4 text-xs border border-border hover:bg-foreground hover:text-background transition-colors flex items-center justify-center shrink-0"
@@ -80,33 +76,39 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
             {language === "en" ? "KA" : "EN"}
           </button>
 
-          {/* Theme Toggle */}
           <button
             onClick={() => setIsDarkMode(!isDarkMode)}
             className="size-11 border border-border hover:bg-foreground hover:text-background transition-colors flex items-center justify-center shrink-0"
             aria-label="Toggle monochrome scheme"
           >
-            {isDarkMode ? <Sun className="size-4 shrink-0" aria-hidden="true" /> : <Moon className="size-4 shrink-0" aria-hidden="true" />}
+            {isDarkMode ? (
+              <Sun className="size-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <Moon className="size-4 shrink-0" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div 
+        <div
           className="lg:hidden fixed inset-0 z-[80] bg-background/80 backdrop-blur-sm transition-opacity"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Mobile Menu Bottom Sheet */}
-      <div 
+      <div
         className={`lg:hidden fixed inset-x-0 bottom-0 z-[90] bg-card border-t border-border shadow-[0_-10px_40px_rgba(0,0,0,0.1)] rounded-t-3xl overflow-hidden transition-transform duration-300 ease-out ${
-          isMobileMenuOpen ? 'translate-y-0' : 'translate-y-full'
+          isMobileMenuOpen ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <nav className="flex flex-col items-center justify-center pt-10 pb-28 px-6 gap-6" onClick={() => setIsMobileMenuOpen(false)}>
-          {links.map(link => (
+        <nav
+          className="flex flex-col items-center justify-center pt-10 pb-28 px-6 gap-6"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          {links.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
@@ -119,14 +121,18 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
         </nav>
       </div>
 
-      {/* Mobile Menu FAB (Centered) */}
+      {/* Mobile Menu FAB */}
       <div className="lg:hidden fixed bottom-6 left-0 right-0 z-[100] flex justify-center pointer-events-none">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="pointer-events-auto size-14 rounded-full bg-foreground text-background shadow-lg shadow-foreground/20 flex items-center justify-center transition-transform active:scale-95"
           aria-label="Toggle mobile menu"
         >
-          {isMobileMenuOpen ? <X className="size-6 shrink-0" aria-hidden="true" /> : <Menu className="size-6 shrink-0" aria-hidden="true" />}
+          {isMobileMenuOpen ? (
+            <X className="size-6 shrink-0" aria-hidden="true" />
+          ) : (
+            <Menu className="size-6 shrink-0" aria-hidden="true" />
+          )}
         </button>
       </div>
     </header>
