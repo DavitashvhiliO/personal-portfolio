@@ -57,3 +57,11 @@ export function Marquee({ children, reverse = false }: { children: ReactNode; re
     </div>
   );
 }
+
+export function SectionHeading({ title }: { title: string }) {
+  return (
+    <div className="mb-10 md:mb-16 border-b border-border/80 pb-6">
+      <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-foreground">{title}</h2>
+    </div>
+  );
+}

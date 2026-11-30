@@ -13,12 +13,9 @@ export function ExpertiseSection() {
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-10 md:mb-16">
           <div className="lg:col-span-5 flex flex-col gap-4 reveal">
-            <h2 className="text-sm md:text-base text-muted-foreground">
-              // {language === "en" ? "Focus Areas" : "მიმართულებები"}
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-foreground">
+              {t.sections.expertise}
             </h2>
-            <span className="text-4xl md:text-5xl leading-tight text-foreground">
-              {t.creativeExpertiseTitle}
-            </span>
             <p className="not-italic text-sm md:text-base text-muted-foreground mt-4 max-w-md leading-relaxed">
               {t.creativeExpertiseQuote}
             </p>

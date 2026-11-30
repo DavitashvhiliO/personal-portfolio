@@ -82,7 +82,7 @@ function buildPortfolioData(lang: Language): PortfolioData {
         company:
           lang === 'en'
             ? 'Georgian National Spatial Data Infrastructure Portal'
-            : 'Georgian National Spatial Data Infrastructure პლატფორმა',
+            : 'საქართველოს სივრცითი მონაცემების ეროვნული ინფრასტრუქტურის პორტალი',
         companyLink: 'https://nsdi.gov.ge/',
         desc: [
           lang === 'en'
@@ -98,7 +98,7 @@ function buildPortfolioData(lang: Language): PortfolioData {
         company:
           lang === 'en'
             ? 'National Agency of Public Registry of Georgia Website'
-            : 'National Agency of Public Registry of Georgia ვებგვერდი',
+            : 'საჯარო რეესტრის ეროვნული სააგენტოს ვებგვერდი',
         companyLink: 'https://napr.gov.ge/',
         desc: [t.jobDesc1[1]],
         status: lang === 'en' ? 'In Active Development' : 'აქტიური განვითარების პროცესში',
@@ -172,7 +172,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
 
     const t = translations[language];
-    const titleStr = `${t.name} - Portfolio`;
+    const titleStr = `${t.name} — ${language === 'ka' ? 'პორტფოლიო' : 'Portfolio'}`;
     const descStr = t.tagline || t.bio;
     const absoluteUrl = `https://otardavitashvili.com${newPath}`;
 

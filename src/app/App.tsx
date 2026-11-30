@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import { Header } from "./components/Header";
@@ -20,23 +20,9 @@ function ResumeContent() {
     return true;
   });
 
-  const [isLoading, setIsLoading] = useState(() => {
-    if (typeof window !== "undefined") return !sessionStorage.getItem("visited");
-    return true;
-  });
-
-  const [loadingProgress, setLoadingProgress] = useState(() => {
-    if (typeof window !== "undefined" && sessionStorage.getItem("visited")) return 100;
-    return 0;
-  });
-
-  const [showContent, setShowContent] = useState(() => {
-    if (typeof window !== "undefined") return !!sessionStorage.getItem("visited");
-    return false;
-  });
-
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
+  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
   const [cursorVariant, setCursorVariant] = useState<"default" | "interactive">("default");
 
   const [reduceMotion, setReduceMotion] = useState(() => {
@@ -72,7 +58,9 @@ function ResumeContent() {
     const tick = () => {
       current.x += (target.x - current.x) * ease;
       current.y += (target.y - current.y) * ease;
-      setCursorPos({ x: current.x, y: current.y });
+      const pos = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%)`;
+      if (ringRef.current) ringRef.current.style.transform = pos;
+      if (dotRef.current) dotRef.current.style.transform = pos;
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
@@ -85,33 +73,6 @@ function ResumeContent() {
       window.removeEventListener("mouseover", handleOver);
     };
   }, []);
-
-  useEffect(() => {
-    if (!isLoading) return;
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-      setShowContent(true);
-      sessionStorage.setItem("visited", "true");
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [isLoading]);
-
-  useEffect(() => {
-    if (!isLoading) return;
-    const duration = 400;
-    const steps = 20;
-    const interval = duration / steps;
-    const progressInterval = setInterval(() => {
-      setLoadingProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval);
-          return 100;
-        }
-        return prev + 100 / steps;
-      });
-    }, interval);
-    return () => clearInterval(progressInterval);
-  }, [isLoading]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
@@ -160,7 +121,6 @@ function ResumeContent() {
   }, []);
 
   useEffect(() => {
-    if (!showContent) return;
     const targets = document.querySelectorAll(".reveal");
     const io = new IntersectionObserver(
       (entries) => {
@@ -183,7 +143,7 @@ function ResumeContent() {
       io.disconnect();
       clearTimeout(timer);
     };
-  }, [showContent, language]);
+  }, [language]);
 
   return (
     <div
@@ -203,14 +163,14 @@ function ResumeContent() {
       {!reduceMotion && (
         <>
           <div
+            ref={ringRef}
             aria-hidden="true"
             className="fixed pointer-events-none z-[200] rounded-full hidden md:block transition-[width,height,background-color,border-color] duration-300 ease-out"
             style={{
-              left: cursorPos.x,
-              top: cursorPos.y,
+              left: 0,
+              top: 0,
               width: cursorVariant === "interactive" ? 44 : 20,
               height: cursorVariant === "interactive" ? 44 : 20,
-              transform: "translate(-50%, -50%)",
               border: isDarkMode ? "1px solid rgba(255, 255, 255, 0.75)" : "1px solid rgba(0, 0, 0, 0.75)",
               background:
                 cursorVariant === "interactive"
@@ -221,14 +181,14 @@ function ResumeContent() {
             }}
           />
           <div
+            ref={dotRef}
             aria-hidden="true"
             className="fixed pointer-events-none z-[201] rounded-full hidden md:block transition-opacity duration-200"
             style={{
-              left: cursorPos.x,
-              top: cursorPos.y,
+              left: 0,
+              top: 0,
               width: 4,
               height: 4,
-              transform: "translate(-50%, -50%)",
               background: isDarkMode ? "#ffffff" : "#000000",
               opacity: cursorVariant === "interactive" ? 0 : 1,
             }}
@@ -236,22 +196,6 @@ function ResumeContent() {
         </>
       )}
 
-      {/* Loading Screen */}
-      {isLoading && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background">
-          <div className="flex flex-col items-center gap-6 w-72">
-            <span className="text-4xl font-semibold tracking-wide tabular-nums text-foreground">
-              {loadingProgress}%
-            </span>
-            <div className="w-full h-[1px] bg-border overflow-hidden">
-              <div
-                className="h-full bg-foreground transition-all duration-100"
-                style={{ width: `${loadingProgress}%` }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
       <Header
         isDarkMode={isDarkMode}

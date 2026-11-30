@@ -1,18 +1,16 @@
 import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations/translations";
+import { SectionHeading } from "../utils";
 
 export function ExperienceSection() {
   const { language, data } = useLanguage();
+  const t = translations[language];
   const experiences = data.workExperience;
 
   return (
     <section id="experience" className="py-16 md:py-24 border-t border-border">
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-10 md:mb-16 border-b border-border/80 pb-6">
-          <h2 className="text-sm md:text-base text-muted-foreground">
-            // {language === "en" ? "Career Roadmap" : "კარიერული გზა"}
-          </h2>
-        </div>
+        <SectionHeading title={t.sections.experience} />
 
         <div className="flex flex-col gap-12">
           {experiences.map((job) => (

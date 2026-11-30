@@ -1,18 +1,16 @@
 import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations/translations";
+import { SectionHeading } from "../utils";
 
 export function ProjectsSection() {
   const { language, data } = useLanguage();
+  const t = translations[language];
   const projects = data.featuredProjects;
 
   return (
     <section id="projects" className="py-16 md:py-24 border-t border-border bg-card/20">
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-10 md:mb-16 border-b border-border/80 pb-6">
-          <h2 className="text-sm md:text-base text-muted-foreground">
-            // {language === "en" ? "Selected Works" : "ნამუშევრები"}
-          </h2>
-        </div>
+        <SectionHeading title={t.sections.projects} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
           {projects.map((project) => (

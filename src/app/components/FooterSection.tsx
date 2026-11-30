@@ -23,15 +23,12 @@ export function FooterSection() {
             {/* Left H2 text (60%) */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-8">
               <div className="flex flex-col gap-4">
-                <h2 className="text-sm md:text-base text-muted-foreground">
-                  // {language === "en" ? "Inquiries & Contact" : "კონტაქტი & კითხვები"}
-                </h2>
-                <span className="text-5xl md:text-7xl font-bold text-foreground leading-[1.0]">
+                <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-foreground">
                   {t.haveProject} <br />
                   <span className="font-normal text-muted-foreground/80">
-                    {language === "en" ? "Start a project." : "დაიწყე პროექტი."}
+                    {language === "en" ? "Let's talk." : "მოდი, ვისაუბროთ."}
                   </span>
-                </span>
+                </h2>
               </div>
 
               <div className="flex flex-col gap-2 pt-6">
@@ -48,7 +45,7 @@ export function FooterSection() {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {language === "en"
                     ? "Let's turn your vision into a living digital product. Whether you're launching a new venture, designing a complex web system, or looking to scale your user experience — skip the scheduling and write to me directly at my email address. I will get back to you within 24 hours."
-                    : "თუ ახალ პროექტს იწყებ ან არსებულის გაუმჯობესება გსურს, მომწერე შენი იდეის შესახებ. ერთად ვიმუშაოთ და ვაქციოთ ის თანამედროვე ციფრულ პროდუქტად."}
+                    : "თუ ახალ პროექტს იწყებ ან არსებულის გაუმჯობესება გსურს, მომწერე შენი იდეის შესახებ. ერთად ვიმუშაოთ და ვაქციოთ ის თანამედროვე ციფრულ პროდუქტად. პასუხს 24 საათში მიიღებ."}
                 </p>
               </div>
 
@@ -148,7 +145,7 @@ export function FooterSection() {
                 Behance
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/davitashvilio/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-foreground transition-colors"

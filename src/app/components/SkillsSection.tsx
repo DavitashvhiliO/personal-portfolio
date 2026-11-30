@@ -1,5 +1,6 @@
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations/translations";
+import { SectionHeading } from "../utils";
 
 import FigmaIcon from "@/assets/tools_logos/Figma.svg";
 import AdobeCCIcon from "@/assets/tools_logos/Adobe_Creative_Cloud.webp";
@@ -60,11 +61,7 @@ export function SkillsSection({ isDarkMode }: { isDarkMode: boolean }) {
   return (
     <section id="skills" className="py-16 md:py-24 border-t border-border">
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-10 md:mb-16 border-b border-border/80 pb-6">
-          <h2 className="text-sm md:text-base text-muted-foreground">
-            // {language === "en" ? "Skills & Tools" : "უნარები და ხელსაწყოები"}
-          </h2>
-        </div>
+        <SectionHeading title={t.sections.skills} />
 
         <div className="flex flex-col gap-10">
           {/* Skills Row */}

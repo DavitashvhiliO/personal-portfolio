@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations/translations";
 import logoSvg from "@/assets/logo.svg";
 
 interface HeaderProps {
@@ -10,23 +11,16 @@ interface HeaderProps {
   setIsMobileMenuOpen: (val: boolean) => void;
 }
 
-const links = [
-  { id: "about", en: "About", ka: "შესახებ" },
-  { id: "projects", en: "Selected Works", ka: "გამორჩეული ნამუშევრები" },
-  { id: "experience", en: "Career Roadmap", ka: "კარიერული გზამკვლევი" },
-  { id: "skills", en: "Skills & Tools", ka: "უნარები და ინსტრუმენტები" },
-  { id: "education", en: "Education & Languages", ka: "განათლება და ენები" },
-  { id: "expertise", en: "What I Do", ka: "რას ვაკეთებ" },
-  { id: "contact", en: "Contact", ka: "კონტაქტი" },
-];
+const links = ["about", "projects", "experience", "skills", "education", "expertise", "contact"] as const;
 
 export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobileMenuOpen }: HeaderProps) {
   const { language, toggleLanguage } = useLanguage();
+  const t = translations[language];
   const [activeId, setActiveId] = useState<string>("about");
 
   useEffect(() => {
     const sections = links
-      .map((l) => document.getElementById(l.id === "about" ? "hero" : l.id))
+      .map((l) => document.getElementById(l === "about" ? "hero" : l))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
@@ -55,14 +49,14 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
         <nav className="hidden lg:flex gap-1 xl:gap-2">
           {links.map((link) => (
             <a
-              key={link.id}
-              href={`#${link.id}`}
-              aria-current={activeId === link.id ? "location" : undefined}
+              key={link}
+              href={`#${link}`}
+              aria-current={activeId === link ? "location" : undefined}
               className={`text-xs tracking-tight font-semibold transition-colors whitespace-nowrap min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-1.5 xl:px-2 ${
-                activeId === link.id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                activeId === link ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {language === "en" ? link.en : link.ka}
+              {t.sections[link]}
             </a>
           ))}
         </nav>
@@ -110,12 +104,12 @@ export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobil
         >
           {links.map((link) => (
             <a
-              key={link.id}
-              href={`#${link.id}`}
-              aria-current={activeId === link.id ? "location" : undefined}
+              key={link}
+              href={`#${link}`}
+              aria-current={activeId === link ? "location" : undefined}
               className="text-xl md:text-2xl font-bold text-foreground hover:text-muted-foreground transition-colors text-center w-full"
             >
-              {language === "en" ? link.en : link.ka}
+              {t.sections[link]}
             </a>
           ))}
         </nav>

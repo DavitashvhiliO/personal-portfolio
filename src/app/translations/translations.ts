@@ -6,6 +6,7 @@ export interface Translation {
   position: string;
   bio: string;
   tagline: string;
+  sections: Record<'about' | 'projects' | 'experience' | 'skills' | 'education' | 'expertise' | 'contact', string>;
 
   // Section titles
   workExperience: string;
@@ -102,6 +103,15 @@ export const translations: Record<Language, Translation> = {
     position: 'Product Designer',
     bio: 'I create visually refined, functionally robust digital products where complex information translates into simple, intuitive interfaces or a cohesive visual language. Driven by business vision and needs, my workflow relies on defining the product lifecycle correctly, maintaining consistent visual architecture, applying best user practices, and actively participating in bringing the final product to its end user.',
     tagline: 'I create visually refined, functionally robust digital products where complex information translates into simple, intuitive interfaces or a cohesive visual language.',
+    sections: {
+      about: 'About',
+      projects: 'Selected Work',
+      experience: 'Experience',
+      skills: 'Skills & Tools',
+      education: 'Education & Languages',
+      expertise: 'What I Do',
+      contact: 'Contact',
+    },
 
     workExperience: 'Work Experience',
     featuredProjects: 'Featured Projects',
@@ -230,12 +240,21 @@ export const translations: Record<Language, Translation> = {
     position: 'პროდუქტის დიზაინერი',
     bio: 'ვქმნი ვიზუალურად დახვეწილ, ფუნქციურად გამართულ ციფრულ პროდუქტებს, სადაც კომპლექსური ინფორმაცია მარტივ, ინტუიციურ ინტერფეისად თუ ვიზუალურ ენად გარდაიქმნება. ბიზნესის ხედვისა და საჭიროებების გათვალისწინებით, ჩემი სამუშაო მიდგომა ემყარება პროდუქტის სასიცოცხლო ციკლის სწორად განსაზღვრას, თანმიმდევრულ ვიზუალურ არქიტექტურას, საუკეთესო სამომხმარებლო პრაქტიკებსა და პროდუქტის საბოლოო მომხმარებლამდე მიტანაში აქტიურ მონაწილეობას.',
     tagline: 'ვქმნი ვიზუალურად დახვეწილ, ფუნქციურად გამართულ ციფრულ პროდუქტებს, სადაც კომპლექსური ინფორმაცია მარტივ, ინტუიციურ ინტერფეისად თუ ვიზუალურ ენად გარდაიქმნება.',
+    sections: {
+      about: 'ჩემ შესახებ',
+      projects: 'ნამუშევრები',
+      experience: 'გამოცდილება',
+      skills: 'უნარები და ინსტრუმენტები',
+      education: 'განათლება და ენები',
+      expertise: 'რას ვაკეთებ',
+      contact: 'კონტაქტი',
+    },
 
     workExperience: 'სამუშაო გამოცდილება',
     featuredProjects: 'გამორჩეული პროექტები',
     skills: 'უნარები',
     education: 'განათლება და კურსები',
-    tools: 'ხელსაწყოები',
+    tools: 'ინსტრუმენტები',
     languages: 'ენები',
 
     jobTitle1: 'UI/UX კონსულტანტი',
@@ -349,7 +368,7 @@ export const translations: Record<Language, Translation> = {
         description: 'ვიზუალური მასალების, სოციალური მედიის ვიზუალებისა და ბეჭდური გრაფიკის შექმნა. ტიპოგრაფიის, ბადის (Grid) სისტემების, ფერთა თეორიისა და პრეპრეს (Pre-press) პროცესების სიღრმისეული ცოდნა.',
       },
     ],
-    haveProject: 'გაქვთ პროექტი?',
+    haveProject: 'გაქვს პროექტი?',
     availableFromLabel: 'თავისუფალი ვარ ახალი პროექტებისთვის',
     emailCopied: 'ელ-ფოსტა კოპირებულია!',
   },
