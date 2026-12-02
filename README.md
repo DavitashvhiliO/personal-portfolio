@@ -12,19 +12,19 @@ This is a modern, bilingual (KA/EN), responsive web portfolio built with React, 
 ## Development
 
 1. Install dependencies:
-   \`\`\`bash
+   ```bash
    npm install
-   \`\`\`
+   ```
 
 2. Run the development server:
-   \`\`\`bash
+   ```bash
    npm run dev
-   \`\`\`
+   ```
 
 3. Type-check and build for production:
-   \`\`\`bash
+   ```bash
    npm run build
-   \`\`\`
+   ```
    `build` runs `tsc --noEmit` first, so a type error or an import that points at
    a missing file fails the build instead of slipping through to deploy.
 

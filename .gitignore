@@ -32,3 +32,6 @@ dist-ssr
 
 # OS/editor artifacts
 .fuse_hidden*
+
+# AI agent local rules
+.agents/
