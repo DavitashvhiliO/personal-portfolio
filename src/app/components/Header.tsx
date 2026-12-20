@@ -1,134 +1,199 @@
-import { useEffect, useState } from "react";
-import { Sun, Moon, Menu, X } from "lucide-react";
-import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../translations/translations";
-import logoSvg from "@/assets/logo.svg";
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { FileText, Moon, Sun } from 'lucide-react';
+import { usePrefs } from '../preferences';
+import { useScroll2, EASE_OUT } from '../motion';
+import type { SectionId } from '../content';
+import { Button, IconButton, cx } from './ui';
 
-interface HeaderProps {
-  isDarkMode: boolean;
-  setIsDarkMode: (val: boolean) => void;
-  isMobileMenuOpen: boolean;
-  setIsMobileMenuOpen: (val: boolean) => void;
+export const SECTIONS: readonly SectionId[] = ['work', 'services', 'contact'];
+
+/** OD monogram. The two halves play off each other on hover. */
+export function Logo({ onClick }: { onClick?: () => void }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      aria-label="Otar Davitashvili — home"
+      className="group/logo relative -m-1 rounded-md p-1"
+      initial="rest"
+      whileHover="hover"
+      whileTap={{ scale: 0.94 }}
+    >
+      <svg width="56" height="28" viewBox="0 0 56 28" fill="none" aria-hidden className="block overflow-visible">
+        <motion.path
+          d="M42 0H28V28H42C49.7311 28 56 21.7311 56 14C56 6.26889 49.7311 0 42 0ZM42 16.625V14.875H35L42 11.375V13.125H49L42 16.625Z"
+          fill="#A68BE8"
+          variants={{ rest: { x: 0 }, hover: { x: 3 } }}
+          transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+        />
+        <motion.path
+          d="M14 2.38419e-07C6.26889 2.38419e-07 0 6.26889 0 14C0 21.7311 6.26889 28 14 28C21.7311 28 28 21.7311 28 14C28 6.26889 21.7311 2.38419e-07 14 2.38419e-07ZM14.875 14V21L11.375 14H13.125V7L16.625 14H14.875Z"
+          fill="#50C878"
+          style={{ originX: '14px', originY: '14px' }}
+          variants={{ rest: { rotate: 0, x: 0 }, hover: { rotate: 180, x: -3 } }}
+          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+        />
+      </svg>
+    </motion.button>
+  );
 }
 
-const links = ["about", "projects", "experience", "skills", "education", "expertise", "contact"] as const;
+export function NavLinks({
+  active,
+  onNavigate,
+  layoutGroup,
+  pill = false,
+  className,
+  itemClassName,
+}: {
+  active: SectionId | null;
+  onNavigate: (id: SectionId) => void;
+  layoutGroup: string;
+  pill?: boolean;
+  className?: string;
+  itemClassName?: string;
+}) {
+  const { t } = usePrefs();
+  const [hovered, setHovered] = useState<SectionId | null>(null);
+  const highlight = hovered ?? active;
+  return (
+    <nav aria-label="Primary" className={cx('flex items-center gap-1', className)} onMouseLeave={() => setHovered(null)}>
+      {SECTIONS.map((id) => {
+        const isActive = active === id;
+        return (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={isActive ? 'true' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(id);
+            }}
+            onMouseEnter={pill ? () => setHovered(id) : undefined}
+            onFocus={pill ? () => setHovered(id) : undefined}
+            onBlur={pill ? () => setHovered(null) : undefined}
+            className={cx(
+              'relative flex items-center rounded-md py-2 t-label transition-colors duration-300',
+              isActive
+                ? 'text-fg-brand'
+                : pill
+                  ? highlight === id
+                    ? 'text-fg'
+                    : 'text-fg-muted'
+                  : 'text-fg-muted hover:text-fg focus-visible:text-fg',
+              itemClassName,
+            )}
+          >
+            {pill && highlight === id && (
+              <motion.span
+                layoutId={`${layoutGroup}-pill`}
+                className="absolute inset-0 rounded-md bg-hover"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+              />
+            )}
+            <span className="relative">{t.nav[id]}</span>
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
 
-export function Header({ isDarkMode, setIsDarkMode, isMobileMenuOpen, setIsMobileMenuOpen }: HeaderProps) {
-  const { language, toggleLanguage } = useLanguage();
-  const t = translations[language];
-  const [activeId, setActiveId] = useState<string>("about");
-
-  useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l === "about" ? "hero" : l))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        setActiveId(visible.target.id === "hero" ? "about" : visible.target.id);
-      },
-      { rootMargin: "-64px 0px -55% 0px", threshold: [0.1, 0.3, 0.6] }
-    );
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+export function Header({ active }: { active: SectionId | null }) {
+  const { t, lang, toggleLang, theme, toggleTheme, setSheetOpen } = usePrefs();
+  const scroll = useScroll2();
+  const themeBtn = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background">
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        <a href="#hero" className="hover:opacity-75 transition-opacity shrink-0">
-          <img src={logoSvg} alt="Logo" className="h-7 w-auto" />
-        </a>
+    <motion.header
+      initial={{ y: -64, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.1 }}
+      className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-line bg-canvas/95"
+    >
+      <div className="relative flex h-full items-center justify-between px-page">
+        <Logo onClick={() => scroll.scrollTo(0)} />
 
-        {/* Nav links (Desktop) */}
-        <nav className="hidden lg:flex gap-1 xl:gap-2">
-          {links.map((link) => (
-            <a
-              key={link}
-              href={`#${link}`}
-              aria-current={activeId === link ? "location" : undefined}
-              className={`text-xs tracking-tight font-semibold transition-colors whitespace-nowrap min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-1.5 xl:px-2 ${
-                activeId === link ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t.sections[link]}
-            </a>
-          ))}
-        </nav>
+        <NavLinks
+          active={active}
+          onNavigate={(id) => scroll.scrollTo(`#${id}`)}
+          layoutGroup="header"
+          itemClassName="px-4"
+          className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:flex"
+        />
 
-        {/* Controls */}
-        <div className="flex items-center gap-2 md:gap-4 shrink-0">
-          <button
-            onClick={toggleLanguage}
-            className="min-h-[44px] min-w-[44px] px-4 text-xs border border-border hover:bg-foreground hover:text-background transition-colors flex items-center justify-center shrink-0"
+        <div className="flex items-center gap-2">
+          <Button icon={FileText} onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
+            {t.header.cv}
+          </Button>
+          <Button onClick={toggleLang} aria-label={lang === 'ka' ? 'Switch to English' : 'ქართულზე გადართვა'} className="min-w-12 overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={t.header.switchLang}
+                initial={{ y: 18, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -18, opacity: 0 }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
+                className="inline-block"
+              >
+                {t.header.switchLang}
+              </motion.span>
+            </AnimatePresence>
+          </Button>
+          <IconButton
+            ref={themeBtn}
+            icon={Sun}
+            label={theme === 'dark' ? t.header.themeToLight : t.header.themeToDark}
+            className="overflow-hidden"
+            onClick={() => {
+              const r = themeBtn.current?.getBoundingClientRect();
+              toggleTheme(r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
+            }}
           >
-            {language === "en" ? "KA" : "EN"}
-          </button>
-
-          <button
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            className="size-11 border border-border hover:bg-foreground hover:text-background transition-colors flex items-center justify-center shrink-0"
-            aria-label="Toggle monochrome scheme"
-          >
-            {isDarkMode ? (
-              <Sun className="size-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <Moon className="size-4 shrink-0" aria-hidden="true" />
-            )}
-          </button>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ rotate: -90, scale: 0.4, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                className="flex"
+              >
+                {theme === 'dark' ? <Sun size={16} strokeWidth={1.33} aria-hidden /> : <Moon size={16} strokeWidth={1.33} aria-hidden />}
+              </motion.span>
+            </AnimatePresence>
+          </IconButton>
         </div>
       </div>
+    </motion.header>
+  );
+}
 
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-[80] bg-background/80 backdrop-blur-sm transition-opacity"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
+/** Mobile navigation: floating pill fixed 24px above the bottom edge. */
+export function FloatingNav({ active, visible }: { active: SectionId | null; visible: boolean }) {
+  const scroll = useScroll2();
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ y: 80, opacity: 0, scale: 0.9 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          exit={{ y: 80, opacity: 0, scale: 0.9 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+          className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-5 lg:hidden"
+        >
+          <div className="rounded-full border border-line bg-surface/95 p-1 shadow-lg">
+            <NavLinks
+              active={active}
+              onNavigate={(id) => scroll.scrollTo(`#${id}`)}
+              layoutGroup="floating"
+              pill
+              itemClassName="px-3"
+            />
+          </div>
+        </motion.div>
       )}
-
-      {/* Mobile Menu Bottom Sheet */}
-      <div
-        className={`lg:hidden fixed inset-x-0 bottom-0 z-[90] bg-card border-t border-border shadow-[0_-10px_40px_rgba(0,0,0,0.1)] rounded-t-3xl overflow-hidden transition-transform duration-300 ease-out ${
-          isMobileMenuOpen ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        <nav
-          className="flex flex-col items-center justify-center pt-10 pb-28 px-6 gap-6"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {links.map((link) => (
-            <a
-              key={link}
-              href={`#${link}`}
-              aria-current={activeId === link ? "location" : undefined}
-              className="text-xl md:text-2xl font-bold text-foreground hover:text-muted-foreground transition-colors text-center w-full"
-            >
-              {t.sections[link]}
-            </a>
-          ))}
-        </nav>
-      </div>
-
-      {/* Mobile Menu FAB */}
-      <div className="lg:hidden fixed bottom-6 left-0 right-0 z-[100] flex justify-center pointer-events-none">
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="pointer-events-auto size-14 rounded-full bg-foreground text-background shadow-lg shadow-foreground/20 flex items-center justify-center transition-transform active:scale-95"
-          aria-label="Toggle mobile menu"
-        >
-          {isMobileMenuOpen ? (
-            <X className="size-6 shrink-0" aria-hidden="true" />
-          ) : (
-            <Menu className="size-6 shrink-0" aria-hidden="true" />
-          )}
-        </button>
-      </div>
-    </header>
+    </AnimatePresence>
   );
 }

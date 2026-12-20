@@ -5,15 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Warm up the font origins before the CSS chain requests them -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Theme before first paint: saved choice, else the system preference -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          var t = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = t;
+          var mc = document.querySelector('meta[name="theme-color"]');
+          if (mc) mc.setAttribute('content', t === 'dark' ? '#000000' : '#ffffff');
+          var p = location.pathname;
+          document.documentElement.lang = p.indexOf('/ka') === 0 ? 'ka' : p.indexOf('/en') === 0 ? 'en' : localStorage.getItem('lang') || 'en';
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Sans (Latin + Georgian) is the only typeface on the site -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block" />
 
     <!-- Primary Meta Tags -->
     <title>Otar Davitashvili - Portfolio</title>
     <meta name="title" content="Otar Davitashvili - Portfolio" />
-    <meta name="description" content="Portfolio of Otar Davitashvili - UI/UX Designer" />
+    <meta name="description" content="Portfolio of Otar Davitashvili - Product & UI Designer" />
     <link rel="canonical" href="https://otardavitashvili.com" />
     <link rel="alternate" hreflang="en" href="https://otardavitashvili.com/en" />
     <link rel="alternate" hreflang="ka" href="https://otardavitashvili.com/ka" />
@@ -23,7 +41,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://otardavitashvili.com/" />
     <meta property="og:title" content="Otar Davitashvili - Portfolio" />
-    <meta property="og:description" content="Portfolio of Otar Davitashvili - UI/UX Designer" />
+    <meta property="og:description" content="Portfolio of Otar Davitashvili - Product & UI Designer" />
     <meta property="og:image" content="https://otardavitashvili.com/og-image.jpg" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ka_GE" />
@@ -32,7 +50,7 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://otardavitashvili.com/" />
     <meta property="twitter:title" content="Otar Davitashvili - Portfolio" />
-    <meta property="twitter:description" content="Portfolio of Otar Davitashvili - UI/UX Designer" />
+    <meta property="twitter:description" content="Portfolio of Otar Davitashvili - Product & UI Designer" />
     <meta property="twitter:image" content="https://otardavitashvili.com/og-image.jpg" />
 
     <!-- JSON-LD Schema -->
@@ -52,14 +70,9 @@
     </script>
 
     <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-      #root {
-        height: 100%;
-      }
+      html { background: #000; }
+      html[data-theme='light'] { background: #fff; }
+      #root { min-height: 100%; }
     </style>
   </head>
 
