@@ -3,6 +3,7 @@ import naprImg from '@/assets/img/project-napr.webp';
 import reblazeImg from '@/assets/img/project-reblaze.webp';
 import sabadoImg from '@/assets/img/project-sabado.webp';
 import dbefImg from '@/assets/img/project-dbef.webp';
+import { META } from '@/meta';
 
 export type Lang = 'ka' | 'en';
 export type SectionId = 'work' | 'services' | 'contact';
@@ -96,11 +97,7 @@ const tools = (labels: [string, string, string, string, string]) => [
 ];
 
 const ka: Content = {
-  meta: {
-    title: 'ოთარ დავითაშვილი — პორტფოლიო',
-    description:
-      'ვქმნი ვიზუალურად დახვეწილ, ფუნქციურად გამართულ ციფრულ პროდუქტებს, სადაც კომპლექსური ინფორმაცია მარტივ, ინტუიციურ ინტერფეისად და ვიზუალურ ენად გარდაიქმნება',
-  },
+  meta: META.ka,
   nav: { work: 'ნამუშევრები', services: 'სერვისები', contact: 'კონტაქტი' },
   header: { cv: 'CV', switchLang: 'EN', themeToDark: 'მუქ თემაზე გადართვა', themeToLight: 'ღია თემაზე გადართვა' },
   hero: {
@@ -320,11 +317,7 @@ const ka: Content = {
 };
 
 const en: Content = {
-  meta: {
-    title: 'Otar Davitashvili — Portfolio',
-    description:
-      'I craft visually refined, functionally robust digital products where complex information transforms into a simple, intuitive interface and visual language.',
-  },
+  meta: META.en,
   nav: { work: 'Work', services: 'Services', contact: 'Contact' },
   header: { cv: 'CV', switchLang: 'KA', themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme' },
   hero: {

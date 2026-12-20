@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { content, type Content, type Lang } from './content';
+import { META, SITE } from '@/meta';
 
 export type Theme = 'dark' | 'light';
 
@@ -31,7 +32,6 @@ function initialTheme(): Theme {
   return attr === 'light' ? 'light' : 'dark';
 }
 
-const SITE = 'https://otardavitashvili.com';
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(initialLang);
@@ -55,7 +55,11 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     set('meta[property="og:title"]', t.meta.title);
     set('meta[property="og:description"]', t.meta.description);
     set('meta[property="og:url"]', url);
-    set('meta[property="og:locale"]', lang === 'ka' ? 'ka_GE' : 'en_US');
+    set('meta[property="og:locale"]', META[lang].locale);
+    set('meta[property="og:locale:alternate"]', META[lang === 'ka' ? 'en' : 'ka'].locale);
+    set('meta[property="og:image"]', META[lang].image);
+    set('meta[property="og:image:alt"]', META[lang].imageAlt);
+    set('meta[property="twitter:image"]', META[lang].image);
     set('meta[property="twitter:title"]', t.meta.title);
     set('meta[property="twitter:description"]', t.meta.description);
     set('meta[property="twitter:url"]', url);
