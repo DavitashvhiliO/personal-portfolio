@@ -43,6 +43,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.lang = lang;
+    // The server reads this cookie to send "/" straight to the last language used.
+    document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
     const path = `/${lang}`;
     if (window.location.pathname !== path) {
       window.history.replaceState(null, '', path + window.location.hash);

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 - ოთარ დავითაშვილი</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        var s = localStorage.getItem('theme');
+        document.documentElement.dataset.theme =
+          s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" />
+    <style>
+      :root { --bg: #000; --fg: #fafafa; --muted: #a3a3a3; --brand: #50c878; --on-brand: #000; --line: #262626; }
+      :root[data-theme='light'] { --bg: #fff; --fg: #0a0a0a; --muted: #525252; --brand: #1f7a45; --on-brand: #fff; --line: #e5e5e5; }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; }
+      body {
+        display: grid; place-items: center; padding: 20px;
+        background: var(--bg); color: var(--fg);
+        font-family: 'Google Sans';
+      }
+      main { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 520px; }
+      .code { font-size: clamp(72px, 22vw, 136px); line-height: 1; font-weight: 700; letter-spacing: -0.01em; }
+      h1 { font-size: 24px; line-height: 32px; font-weight: 700; }
+      p { color: var(--muted); font-size: 16px; line-height: 26px; }
+      .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      a {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px;
+        font-weight: 500; font-size: 14px; text-decoration: none; color: var(--fg); border: 1px solid var(--line);
+      }
+      a.primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+      a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>გვერდი ვერ მოიძებნა</h1>
+      <p>ეს მისამართი არ არსებობს ან შეიცვალა.<br /><span lang="en">This page doesn't exist or has moved.</span></p>
+      <div class="actions">
+        <a class="primary" href="/ka">მთავარ გვერდზე</a>
+        <a href="/en" lang="en">Go to homepage</a>
+      </div>
+    </main>
+  </body>
+</html>

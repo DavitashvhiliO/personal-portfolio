@@ -150,14 +150,22 @@ export function SideSheet() {
         setSheetOpen(false);
       }
       if (e.key === 'Tab' && panelRef.current) {
-        const nodes = panelRef.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex="0"]');
+        // Keep focus inside the sheet. Only elements reachable by Tab count:
+        // inactive tabs (tabindex -1) are skipped, the scrollable panel is included.
+        const nodes = Array.from(
+          panelRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
         if (!nodes.length) return;
         const first = nodes[0];
         const last = nodes[nodes.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        const current = document.activeElement as HTMLElement | null;
+        const inside = !!current && panelRef.current.contains(current);
+        if (e.shiftKey && (!inside || current === first)) {
           e.preventDefault();
           last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (!e.shiftKey && (!inside || current === last)) {
           e.preventDefault();
           first.focus();
         }
@@ -281,6 +289,7 @@ export function SideSheet() {
               ref={contentRef}
               id="sheet-panel"
               role="tabpanel"
+              tabIndex={0}
               aria-labelledby={`tab-${tab}`}
               data-lenis-prevent
               className="thin-scroll relative flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[var(--sheet-pad)] pb-12 pt-2"

@@ -154,7 +154,7 @@ const ka: Content = {
         description: 'სრული მობილური აპლიკაციის UI დიზაინი ყველა ეკრანითა და მდგომარეობით',
         image: reblazeImg,
         status: 'private',
-        action: { label: 'მოითხოვე წვდომა', href: requestAccess('Reblaze — წვდომის მოთხოვნა'), kind: 'mail' },
+        action: { label: 'მოითხოვე წვდომა', href: requestAccess('Reblaze - წვდომის მოთხოვნა'), kind: 'mail' },
       },
       {
         id: 'sabado',
@@ -252,7 +252,7 @@ const ka: Content = {
         title: 'Meta Ads ედვერთაიზერი',
         company: 'სტომატოლოგიური კლინიკა Dento-Art',
         period: 'ნოემბერი 2024 - დღემდე',
-        text: '$30K+ სარეკლამო ბიუჯეტის მართვა — 27,000+ ლიდი ($1.06 CPA) და 15.9M+ ჩვენება ($1.82 CPM)',
+        text: '$30K+ სარეკლამო ბიუჯეტის მართვა: 27,000+ ლიდი ($1.06 CPA) და 15.9M+ ჩვენება ($1.82 CPM)',
       },
       {
         title: 'UI/UX დიზაინერი & კონტენტ მენეჯერი',
@@ -349,7 +349,7 @@ const en: Content = {
         id: 'nsdi',
         title: 'National Spatial Data Infrastructure (NSDI)',
         category: 'UI/UX Design',
-        period: '2024 – Present',
+        period: '2024 - Present',
         description: "Design of Georgia's National Spatial Data Infrastructure platform and its entire ecosystem.",
         image: nsdiImg,
         status: 'live',
@@ -359,7 +359,7 @@ const en: Content = {
         id: 'napr',
         title: 'National Agency of Public Registry',
         category: 'Redesign',
-        period: '2024 – Present',
+        period: '2024 - Present',
         description: "First-phase redesign of the National Agency of Public Registry's main public website.",
         image: naprImg,
         status: 'live',
@@ -369,11 +369,11 @@ const en: Content = {
         id: 'reblaze',
         title: 'Reblaze Mobile App',
         category: 'UX Research, UI Design',
-        period: '2025 – 2026',
+        period: '2025 - 2026',
         description: 'Complete UI design of the mobile app, covering every screen and state.',
         image: reblazeImg,
         status: 'private',
-        action: { label: 'Request access', href: requestAccess('Reblaze — access request'), kind: 'mail' },
+        action: { label: 'Request access', href: requestAccess('Reblaze - access request'), kind: 'mail' },
       },
       {
         id: 'sabado',
@@ -417,11 +417,11 @@ const en: Content = {
       },
       {
         title: 'Web Portals & Platforms',
-        body: 'I design large-scale government and enterprise platforms built around dense data and complex structures — making information clear, searchable, and intuitive for every user, from interactive maps and catalogs to dashboards.',
+        body: 'I design large-scale government and enterprise platforms built around dense data and complex structures, making information clear, searchable, and intuitive for every user, from interactive maps and catalogs to dashboards.',
       },
       {
         title: 'AI-Powered Websites & MVPs',
-        body: 'Using modern AI workflows, I build marketing websites, landing pages, and functional MVPs rapidly and efficiently — taking you straight from design to a fast, responsive, production-ready site without unnecessary overhead.',
+        body: 'Using modern AI workflows, I build marketing websites, landing pages, and functional MVPs rapidly and efficiently, taking you straight from design to a fast, responsive, production-ready site without unnecessary overhead.',
       },
       {
         title: 'Digital Marketing & Growth',
@@ -457,7 +457,7 @@ const en: Content = {
       {
         title: 'UI/UX Consultant',
         company: "The World Bank's GRAIL Project (National Agency of Public Registry)",
-        period: 'February 2024 – Present',
+        period: 'February 2024 - Present',
         intro:
           "End-to-end UI/UX design of the Agency's internal systems and new digital products, in close collaboration with stakeholders and development teams:",
         points: [
@@ -470,25 +470,25 @@ const en: Content = {
       {
         title: 'Meta Ads Specialist',
         company: 'Dento-Art Dental Clinic',
-        period: 'November 2024 – Present',
-        text: 'Managed $30K+ in ad spend — 27,000+ leads ($1.06 CPA) and 15.9M+ impressions ($1.82 CPM)',
+        period: 'November 2024 - Present',
+        text: 'Managed $30K+ in ad spend: 27,000+ leads ($1.06 CPA) and 15.9M+ impressions ($1.82 CPM)',
       },
       {
         title: 'UI/UX Designer & Content Manager',
         company: 'David Bezhuashvili Education Foundation (DBEF)',
-        period: 'November 2023 – Present',
+        period: 'November 2023 - Present',
         text: 'Full website redesign, plus content management and publishing on the platform and across social media',
       },
       {
         title: 'UI/UX Designer',
         company: 'Hypercubic Innovation Center',
-        period: 'May 2022 – August 2023',
+        period: 'May 2022 - August 2023',
         text: 'Designed responsive interfaces and modular UI components for platforms in the CMCX (Catena) Web3 ecosystem, in close collaboration with the design team',
       },
       {
         title: 'Visual Design Specialist',
         company: 'Digital Print Center',
-        period: 'January 2015 – February 2020',
+        period: 'January 2015 - February 2020',
         text: 'Designed diverse print and brand visuals and managed end-to-end pre-press workflows',
       },
     ],
@@ -523,8 +523,8 @@ const en: Content = {
     ],
     languages: [
       { name: 'Georgian', level: 'Native' },
-      { name: 'English', level: 'B2 — Upper Intermediate' },
-      { name: 'Russian', level: 'A2 — Elementary' },
+      { name: 'English', level: 'B2 - Upper Intermediate' },
+      { name: 'Russian', level: 'A2 - Elementary' },
     ],
   },
 };

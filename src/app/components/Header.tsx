@@ -10,11 +10,12 @@ export const SECTIONS: readonly SectionId[] = ['work', 'services', 'contact'];
 
 /** OD monogram. The two halves play off each other on hover. */
 export function Logo({ onClick }: { onClick?: () => void }) {
+  const { lang } = usePrefs();
   return (
     <motion.button
       type="button"
       onClick={onClick}
-      aria-label="Otar Davitashvili — home"
+      aria-label={lang === 'ka' ? 'ოთარ დავითაშვილი, გვერდის თავში' : 'Otar Davitashvili, back to top'}
       className="group/logo relative -m-1 rounded-md p-1"
       initial="rest"
       whileHover="hover"
@@ -190,7 +191,7 @@ export function FloatingNav({ active, visible }: { active: SectionId | null; vis
               onNavigate={(id) => scroll.scrollTo(`#${id}`)}
               layoutGroup="floating"
               pill
-              itemClassName="px-4"
+              itemClassName="px-4 max-[399px]:px-3 max-[359px]:px-2 max-[359px]:text-[13px]"
             />
           </div>
         </motion.div>

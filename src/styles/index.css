@@ -70,7 +70,7 @@
 }
 
 :root {
-  /* Layout — Mobile */
+  /* Layout - Mobile */
   --margin-x: 20px;
   --section-y: 64px;
   --section-gap: 32px;
@@ -78,9 +78,11 @@
   --sheet-pad: 20px;
   --hero-footer-bottom: 96px;
 
-  /* Typography — Mobile, KA */
-  --fs-display-xl: 48px;  --lh-display-xl: 54px;
-  --fs-display: 48px;     --lh-display: 54px;
+  /* Typography - Mobile, KA */
+  /* Display sizes shrink with the viewport so the longest name word
+     (KA "დავითაშვილი", about 7.2em wide) always fits inside the margins. */
+  --fs-display-xl: min(48px, calc((100vw - 2 * var(--margin-x)) / 7.4));  --lh-display-xl: 1.125em;
+  --fs-display: min(48px, calc((100vw - 2 * var(--margin-x)) / 7.4));     --lh-display: 1.125em;
   --fs-h2: 32px;          --lh-h2: 40px;
   --fs-h3: 20px;          --lh-h3: 28px;
   --fs-title: 18px;       --lh-title: 26px;
@@ -96,8 +98,8 @@
 }
 
 :root[lang='en'] {
-  --lh-display-xl: 52px;
-  --lh-display: 52px;
+  --lh-display-xl: 1.083em;
+  --lh-display: 1.083em;
   --lh-h2: 38px;
   --lh-h3: 26px;
   --lh-title: 24px;
@@ -301,5 +303,14 @@ html.lenis body {
   .marquee-track,
   .wheel {
     animation: none;
+  }
+  /* Everything else (pings, hover lifts, CSS transitions) settles instantly. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

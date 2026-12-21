@@ -1,7 +1,12 @@
 {
+  "redirects": [
+    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "en" }], "destination": "/en", "permanent": false },
+    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "ka" }], "destination": "/ka", "permanent": false },
+    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": ".*\\b[kK][aA]\\b.*" }], "destination": "/ka", "permanent": false },
+    { "source": "/", "destination": "/en", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/ka", "destination": "/ka/index.html" },
-    { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
+    { "source": "/en", "destination": "/en/index.html" }
   ]
 }
