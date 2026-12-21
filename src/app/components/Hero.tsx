@@ -97,8 +97,8 @@ export function Hero() {
   const indicatorOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   const fade = (delay: number) => ({
-    initial: { opacity: 0, y: 16, filter: 'blur(8px)' },
-    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    initial: reduce ? { opacity: 0 } : { opacity: 0, y: 16, filter: 'blur(8px)' },
+    animate: reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' },
     transition: { duration: 0.9, ease: EASE_OUT, delay },
   });
 

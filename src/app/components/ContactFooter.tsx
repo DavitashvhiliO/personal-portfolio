@@ -15,17 +15,27 @@ function CopyButton({ label, done }: { label: string; done: string }) {
   }, [copied]);
 
   const copy = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(EMAIL);
+      ok = true;
     } catch {
       const ta = document.createElement('textarea');
       ta.value = EMAIL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
       ta.remove();
     }
-    setCopied(true);
+    if (ok) setCopied(true);
+    else location.href = `mailto:${EMAIL}`;
   };
 
   return (
@@ -96,7 +106,7 @@ function Wordmark({ text }: { text: string }) {
   const words = text.split(' ');
   let n = 0;
   return (
-    <p ref={ref} className="w-full text-center t-display-xl text-fg" aria-label={text}>
+    <p ref={ref} role="img" className="w-full text-center t-display-xl text-fg" aria-label={text}>
       {words.map((word, wi) => (
         <span key={wi} className="inline-block whitespace-nowrap" aria-hidden>
           {Array.from(word).map((ch) => {

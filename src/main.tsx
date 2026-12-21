@@ -4,7 +4,7 @@ import './styles/index.css';
 
 const root = document.getElementById('root')!;
 
-// Google Sans is the only typeface: hold the first paint until it is ready (max 2.5s)
+// Google Sans is the only typeface: hold the first paint until it is ready (max 0.8s)
 // so no other font ever flashes in, then let the intro play.
 const fontsReady = Promise.race([
   Promise.all([
@@ -12,7 +12,7 @@ const fontsReady = Promise.race([
     document.fonts.load('500 16px "Google Sans"', 'აბAb'),
     document.fonts.load('700 16px "Google Sans"', 'აბAb'),
   ]),
-  new Promise((resolve) => setTimeout(resolve, 2500)),
+  new Promise((resolve) => setTimeout(resolve, 800)),
 ]);
 
 fontsReady.finally(() => {

@@ -55,11 +55,11 @@ export function NavLinks({
   className?: string;
   itemClassName?: string;
 }) {
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
   const [hovered, setHovered] = useState<SectionId | null>(null);
   const highlight = hovered ?? active;
   return (
-    <nav aria-label="Primary" className={cx('flex items-center gap-1', className)} onMouseLeave={() => setHovered(null)}>
+    <nav aria-label={lang === 'ka' ? 'მთავარი ნავიგაცია' : 'Primary'} className={cx('flex items-center gap-1', className)} onMouseLeave={() => setHovered(null)}>
       {SECTIONS.map((id) => {
         const isActive = active === id;
         return (
@@ -129,7 +129,7 @@ export function Header({ active }: { active: SectionId | null }) {
           <Button icon={FileText} onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
             {t.header.cv}
           </Button>
-          <Button onClick={toggleLang} aria-label={lang === 'ka' ? 'Switch to English' : 'ქართულზე გადართვა'} className="min-w-12 overflow-hidden">
+          <Button onClick={toggleLang} aria-label={lang === 'ka' ? 'Switch to English' : 'ქართულზე გადართვა'} lang={lang === 'ka' ? 'en' : 'ka'} className="min-w-12 overflow-hidden">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={t.header.switchLang}

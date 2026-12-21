@@ -50,7 +50,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="relative aspect-[566/320] w-full overflow-hidden rounded-lg bg-muted-bg">
         <motion.img
           src={project.image}
-          alt={project.title}
+          alt=""
           loading="lazy"
           decoding="async"
           width={1280}
@@ -101,11 +101,24 @@ function useActiveProject(count: number) {
         const el = document.querySelector<HTMLElement>(`[data-project-index="${i}"]`);
         if (el && el.getBoundingClientRect().top < line) current = i;
       }
-      setActive(current);
+      setActive((prev) => (prev === current ? prev : current));
+    };
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        onScroll();
+      });
     };
     onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener('scroll', schedule);
+      removeEventListener('resize', schedule);
+    };
   }, [count]);
   return active;
 }
