@@ -74,7 +74,8 @@ export function NavLinks({
             onFocus={pill ? () => setHovered(id) : undefined}
             onBlur={pill ? () => setHovered(null) : undefined}
             className={cx(
-              'relative flex items-center rounded-md py-2 t-label transition-colors duration-300',
+              'relative flex items-center t-label transition-colors duration-300',
+              pill ? 'rounded-full py-2.5' : 'rounded-md py-2',
               isActive
                 ? 'text-fg-brand'
                 : pill
@@ -88,7 +89,7 @@ export function NavLinks({
             {pill && highlight === id && (
               <motion.span
                 layoutId={`${layoutGroup}-pill`}
-                className="absolute inset-0 rounded-md bg-hover"
+                className="absolute inset-0 rounded-full bg-hover"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             )}
@@ -189,7 +190,7 @@ export function FloatingNav({ active, visible }: { active: SectionId | null; vis
               onNavigate={(id) => scroll.scrollTo(`#${id}`)}
               layoutGroup="floating"
               pill
-              itemClassName="px-3.5 py-2.5"
+              itemClassName="px-4"
             />
           </div>
         </motion.div>
