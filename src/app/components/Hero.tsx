@@ -13,6 +13,7 @@ function ProfilePic() {
     <motion.button
       type="button"
       aria-label="Portrait"
+      aria-hidden="true"
       tabIndex={-1}
       onHoverStart={() => setHover(true)}
       onHoverEnd={() => setHover(false)}
@@ -84,7 +85,7 @@ function ScrollIndicator({ label, onClick }: { label: string; onClick: () => voi
 }
 
 export function Hero() {
-  const { t, lang } = usePrefs();
+  const { t } = usePrefs();
   const scroll = useScroll2();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -108,7 +109,6 @@ export function Hero() {
       className="relative flex min-h-[780px] flex-col pt-[var(--header-h)] md:h-[100svh] md:min-h-[760px] md:max-h-[1000px]"
     >
       <motion.div
-        key={lang}
         style={{ y, opacity, scale }}
         className="flex flex-1 flex-col items-center justify-center gap-8 px-page py-6 text-center"
       >
@@ -119,6 +119,7 @@ export function Hero() {
 
           <h1 className="flex w-full flex-wrap items-center justify-center gap-x-4 t-display text-fg">
             <SplitText text={t.hero.firstName} trigger="mount" delay={0.3} />
+            <span className="sr-only"> </span>
             <ProfilePic />
             <SplitText text={t.hero.lastName} trigger="mount" delay={0.45} className="basis-full md:basis-auto" />
           </h1>

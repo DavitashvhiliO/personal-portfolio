@@ -110,7 +110,7 @@ export function Header({ active }: { active: SectionId | null }) {
       initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.1 }}
-      className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-line bg-canvas/95"
+      className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-line bg-canvas/95 backdrop-blur-xl"
     >
       <div className="relative flex h-full items-center justify-between px-page">
         <Logo onClick={() => scroll.scrollTo(0)} />
@@ -183,13 +183,13 @@ export function FloatingNav({ active, visible }: { active: SectionId | null; vis
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
           className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-5 lg:hidden"
         >
-          <div className="rounded-full border border-line bg-surface/95 p-1 shadow-lg">
+          <div className="rounded-full border border-line bg-surface/95 p-1 shadow-lg backdrop-blur-xl">
             <NavLinks
               active={active}
               onNavigate={(id) => scroll.scrollTo(`#${id}`)}
               layoutGroup="floating"
               pill
-              itemClassName="px-3"
+              itemClassName="px-3.5 py-2.5"
             />
           </div>
         </motion.div>

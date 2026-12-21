@@ -19,8 +19,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: 'h-9 px-4',
-  lg: 'h-10 px-6',
+  md: 'h-11 sm:h-9 px-3.5 sm:px-4',
+  lg: 'h-11 sm:h-10 px-6',
 };
 
 /** Icon that nudges along its own direction on hover. */
@@ -81,7 +81,7 @@ export const IconButton = forwardRef<
     type="button"
     aria-label={label}
     title={label}
-    className={cx(base, variants[variant], 'size-9 p-0', className)}
+    className={cx(base, variants[variant], 'size-11 sm:size-9 p-0', className)}
     {...rest}
   >
     {children ?? <Icon aria-hidden size={16} strokeWidth={1.33} />}

@@ -2,6 +2,6 @@
   "rewrites": [
     { "source": "/ka", "destination": "/ka/index.html" },
     { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
   ]
 }

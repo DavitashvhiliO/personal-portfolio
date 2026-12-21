@@ -124,6 +124,15 @@ export function SideSheet() {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: coarse)');
+    setIsTouch(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsTouch(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const close = () => setSheetOpen(false);
 
@@ -200,7 +209,7 @@ export function SideSheet() {
             animate={{ x: 0 }}
             exit={{ x: '105%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 36, mass: 0.9 }}
-            drag="x"
+            drag={isTouch ? 'x' : false}
             dragDirectionLock
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={{ left: 0, right: 0.6 }}
@@ -249,7 +258,7 @@ export function SideSheet() {
                         document.getElementById(`tab-${next}`)?.focus();
                       }}
                       className={cx(
-                        'relative flex min-w-0 flex-1 items-center justify-center rounded-md px-3 py-2 t-label transition-colors duration-300',
+                        'relative flex min-h-11 min-w-0 flex-auto items-center justify-center rounded-md px-2 py-2 t-label transition-colors duration-300 sm:min-h-0 sm:flex-1 sm:px-3',
                         active ? 'text-fg' : 'text-fg-muted hover:text-fg',
                       )}
                     >
@@ -260,7 +269,7 @@ export function SideSheet() {
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                         />
                       )}
-                      <span className="relative truncate">{t.sheet.tabs[id]}</span>
+                      <span className="relative whitespace-nowrap">{t.sheet.tabs[id]}</span>
                     </button>
                   );
                 })}

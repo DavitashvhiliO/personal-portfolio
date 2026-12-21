@@ -67,11 +67,12 @@ export function Contact() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="w-full lg:w-[560px] lg:shrink-0">
+        <Reveal delay={0.1} className="w-full lg:w-[596px] lg:shrink-0">
           <div className="relative flex flex-col gap-6 overflow-hidden rounded-xl border border-line bg-surface p-8">
             <motion.div
               aria-hidden
-              className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full opacity-[0.12] [background:radial-gradient(closest-side,var(--color-brand),transparent)]"
+              className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full [background:radial-gradient(closest-side,var(--color-brand),transparent)]"
+              style={{ opacity: 'var(--contact-glow-opacity)' }}
               animate={{ scale: [1, 1.25, 1], x: [0, -20, 0], y: [0, 16, 0] }}
               transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
             />

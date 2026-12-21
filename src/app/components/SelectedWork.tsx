@@ -95,7 +95,7 @@ function useActiveProject(count: number) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const onScroll = () => {
-      const line = innerHeight * 0.5;
+      const line = innerHeight * 0.6;
       let current = 0;
       for (let i = 0; i < count; i++) {
         const el = document.querySelector<HTMLElement>(`[data-project-index="${i}"]`);
