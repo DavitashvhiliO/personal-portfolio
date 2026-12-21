@@ -10,7 +10,7 @@ export const META = {
       'ვქმნი ვიზუალურად დახვეწილ, ფუნქციურად გამართულ ციფრულ პროდუქტებს, სადაც კომპლექსური ინფორმაცია მარტივ, ინტუიციურ ინტერფეისად და ვიზუალურ ენად გარდაიქმნება',
     locale: 'ka_GE',
     image: `${SITE}/og-ka.jpg`,
-    imageAlt: 'ოთარ დავითაშვილი, პროდუქტისა და UI დიზაინერი',
+    imageAlt: 'ოთარ დავითაშვილი, პროდუქტისა და UI/UX დიზაინერი',
   },
   en: {
     title: 'Otar Davitashvili - Portfolio',
@@ -18,6 +18,6 @@ export const META = {
       'I craft visually refined, functionally robust digital products where complex information transforms into a simple, intuitive interface and visual language.',
     locale: 'en_US',
     image: `${SITE}/og-en.jpg`,
-    imageAlt: 'Otar Davitashvili, Product & UI Designer',
+    imageAlt: 'Otar Davitashvili, Product & UI/UX Designer',
   },
 } as const;

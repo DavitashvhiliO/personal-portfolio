@@ -101,7 +101,7 @@ const ka: Content = {
   nav: { work: 'ნამუშევრები', services: 'სერვისები', contact: 'კონტაქტი' },
   header: { cv: 'CV', switchLang: 'EN', themeToDark: 'მუქ თემაზე გადართვა', themeToLight: 'ღია თემაზე გადართვა' },
   hero: {
-    role: 'პროდუქტისა და UI დიზაინერი',
+    role: 'პროდუქტისა და UI/UX დიზაინერი',
     firstName: 'ოთარ',
     lastName: 'დავითაშვილი',
     intro:
@@ -321,7 +321,7 @@ const en: Content = {
   nav: { work: 'Work', services: 'Services', contact: 'Contact' },
   header: { cv: 'CV', switchLang: 'KA', themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme' },
   hero: {
-    role: 'Product & UI Designer',
+    role: 'Product & UI/UX Designer',
     firstName: 'Otar',
     lastName: 'Davitashvili',
     intro:
