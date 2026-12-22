@@ -39,10 +39,10 @@ function Glows() {
 
 function Page() {
   const active = useActiveSection(SECTIONS);
-  const [pastHero, setPastHero] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setPastHero(scrollY > innerHeight * 0.55);
+    const onScroll = () => setScrolled(scrollY > 80);
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
@@ -52,14 +52,14 @@ function Page() {
     <div className="relative isolate min-h-screen overflow-x-clip bg-canvas text-fg transition-colors duration-500">
       <Glows />
       <Header active={active} />
-      <main className="relative">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         <Hero />
         <SelectedWork />
         <Services />
         <Contact />
       </main>
       <Footer />
-      <FloatingNav active={active} visible={pastHero} />
+      <FloatingNav active={active} visible={scrolled} />
       <SideSheet />
     </div>
   );

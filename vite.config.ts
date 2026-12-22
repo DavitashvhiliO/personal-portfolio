@@ -40,10 +40,10 @@ function localizedPages(): Plugin {
           'property="og:image:alt"': m.imageAlt,
           'property="og:locale"': m.locale,
           'property="og:locale:alternate"': other.locale,
-          'property="twitter:url"': url,
-          'property="twitter:title"': m.title,
-          'property="twitter:description"': m.description,
-          'property="twitter:image"': m.image,
+          'name="twitter:url"': url,
+          'name="twitter:title"': m.title,
+          'name="twitter:description"': m.description,
+          'name="twitter:image"': m.image,
         }
         let html = base
           .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)

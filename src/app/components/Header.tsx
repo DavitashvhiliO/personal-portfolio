@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FileText, Moon, Sun } from 'lucide-react';
 import { usePrefs } from '../preferences';
@@ -106,13 +106,31 @@ export function Header({ active }: { active: SectionId | null }) {
   const { t, lang, toggleLang, theme, toggleTheme, setSheetOpen } = usePrefs();
   const scroll = useScroll2();
   const themeBtn = useRef<HTMLButtonElement>(null);
+  // Clear over the hero glow, solid once the page moves
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 8);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
+    <>
+    <a
+      href="#main"
+      className="fixed left-4 top-3 z-50 -translate-y-24 rounded-md bg-surface px-4 py-2 t-label text-fg shadow-lg focus-visible:translate-y-0"
+    >
+      {t.header.skip}
+    </a>
     <motion.header
       initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.1 }}
-      className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-line bg-canvas/95 backdrop-blur-xl"
+      className={cx(
+        'fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b transition-[background-color,border-color] duration-300',
+        scrolled ? 'border-line bg-canvas/95 backdrop-blur-xl' : 'border-transparent bg-transparent',
+      )}
     >
       <div className="relative flex h-full items-center justify-between px-page">
         <Logo onClick={() => scroll.scrollTo(0)} />
@@ -169,6 +187,7 @@ export function Header({ active }: { active: SectionId | null }) {
         </div>
       </div>
     </motion.header>
+    </>
   );
 }
 

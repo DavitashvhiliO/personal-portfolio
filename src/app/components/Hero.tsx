@@ -12,7 +12,6 @@ function ProfilePic() {
   return (
     <motion.button
       type="button"
-      aria-label="Portrait"
       aria-hidden="true"
       tabIndex={-1}
       onHoverStart={() => setHover(true)}

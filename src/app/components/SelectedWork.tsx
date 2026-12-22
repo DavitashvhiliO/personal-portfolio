@@ -6,6 +6,15 @@ import type { Project } from '../content';
 import { EASE_OUT, Reveal, SplitText, useScroll2 } from '../motion';
 import { Badge, LinkButton, cx } from './ui';
 
+// Smaller and AVIF copies of each project screenshot, picked by the browser
+const variants = import.meta.glob<string>('../../assets/img/project-*.{avif,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const variant = (id: string, suffix: string) => variants[`../../assets/img/project-${id}${suffix}`];
+const IMG_SIZES = '(min-width: 1024px) 566px, calc(100vw - 56px)';
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t } = usePrefs();
   const ref = useRef<HTMLElement>(null);
@@ -13,7 +22,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   // Image drifts inside its frame as the card travels through the viewport.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-6%', '6%']);
+  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-3%', '3%']);
 
   // Soft spotlight that follows the pointer.
   const mx = useMotionValue(-400);
@@ -48,16 +57,25 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       />
 
       <div className="relative aspect-[566/320] w-full overflow-hidden rounded-lg bg-muted-bg">
-        <motion.img
-          src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={1280}
-          height={720}
-          style={{ y: imgY }}
-          className="absolute inset-x-0 top-[-6%] h-[112%] w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover/card:scale-[1.04]"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            sizes={IMG_SIZES}
+            srcSet={`${variant(project.id, '-640.avif')} 640w, ${variant(project.id, '.avif')} 1280w`}
+          />
+          <motion.img
+            src={project.image}
+            srcSet={`${variant(project.id, '-640.webp')} 640w, ${project.image} 1280w`}
+            sizes={IMG_SIZES}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={1280}
+            height={720}
+            style={{ y: imgY }}
+            className="absolute inset-x-0 top-[-3%] h-[106%] w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover/card:scale-[1.04]"
+          />
+        </picture>
         <div className="absolute left-3 top-3">
           <Badge tone={project.status === 'live' ? 'live' : 'neutral'}>
             {project.status === 'live' ? t.work.live : t.work.private}

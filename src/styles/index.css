@@ -91,7 +91,7 @@
   --fs-body: 16px;        --lh-body: 28px;
   --fs-small: 14px;       --lh-small: 22px;
   --fs-label: 14px;       --lh-label: 21px;
-  --fs-caption: 12px;     --lh-caption: 18px;
+  --fs-caption: 13px;     --lh-caption: 18px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -119,7 +119,8 @@
     --hero-footer-bottom: 24px;
 
     --fs-display-xl: clamp(64px, 7.3vw, 104px); --lh-display-xl: 1.077em;
-    --fs-display: clamp(56px, 5.6vw, 80px);     --lh-display: 1.125em;
+    /* Whole name on one line from 768px: fit the width left after the portrait */
+    --fs-display: min(clamp(56px, 5.6vw, 80px), calc((100vw - 2 * var(--margin-x) - 200px) / 10.6)); --lh-display: 1.125em;
     --fs-h2: 48px;    --lh-h2: 58px;
     --fs-h3: 24px;    --lh-h3: 32px;
     --fs-title: 20px; --lh-title: 28px;
@@ -238,6 +239,13 @@
   ::selection {
     background: var(--bg-brand);
     color: var(--text-on-brand);
+  }
+
+  /* Ring colour set up front so colour transitions never fade it in from the text colour */
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--border-focus);
   }
 
   :focus-visible {

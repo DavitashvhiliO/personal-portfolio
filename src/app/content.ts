@@ -34,7 +34,7 @@ export interface Job {
 export interface Content {
   meta: { title: string; description: string };
   nav: Record<SectionId, string>;
-  header: { cv: string; switchLang: string; themeToDark: string; themeToLight: string };
+  header: { cv: string; switchLang: string; themeToDark: string; themeToLight: string; skip: string };
   hero: {
     role: string;
     firstName: string;
@@ -99,7 +99,7 @@ const tools = (labels: [string, string, string, string, string]) => [
 const ka: Content = {
   meta: META.ka,
   nav: { work: 'ნამუშევრები', services: 'სერვისები', contact: 'კონტაქტი' },
-  header: { cv: 'CV', switchLang: 'EN', themeToDark: 'მუქ თემაზე გადართვა', themeToLight: 'ღია თემაზე გადართვა' },
+  header: { cv: 'CV', switchLang: 'EN', themeToDark: 'მუქ თემაზე გადართვა', themeToLight: 'ღია თემაზე გადართვა', skip: 'გადადი მთავარ შინაარსზე' },
   hero: {
     role: 'პროდუქტისა და UI/UX დიზაინერი',
     firstName: 'ოთარ',
@@ -123,7 +123,7 @@ const ka: Content = {
     title: 'ნამუშევრები',
     description: 'რეალური მომხმარებლებისთვის შექმნილი პროდუქტები',
     live: 'ონლაინ',
-    private: 'ჯერ არ არის საჯარო',
+    private: 'დეველოპმენტშია',
     projects: [
       {
         id: 'nsdi',
@@ -151,10 +151,10 @@ const ka: Content = {
         title: 'Reblaze მობილური აპლიკაცია',
         category: 'UX კვლევა, UI დიზაინი',
         period: '2025 - 2026',
-        description: 'სრული მობილური აპლიკაციის UI დიზაინი ყველა ეკრანითა და მდგომარეობით',
+        description: 'სრული მობილური აპლიკაციის UI დიზაინი ყველა ეკრანითა და მდგომარეობით. დიზაინი დასრულებულია, აპი დეველოპმენტშია: ეკრანებს მოთხოვნით გაჩვენებ.',
         image: reblazeImg,
         status: 'private',
-        action: { label: 'მოითხოვე წვდომა', href: requestAccess('Reblaze - წვდომის მოთხოვნა'), kind: 'mail' },
+        action: { label: 'მოითხოვე ეკრანები', href: requestAccess('Reblaze - ეკრანების მოთხოვნა'), kind: 'mail' },
       },
       {
         id: 'sabado',
@@ -201,7 +201,7 @@ const ka: Content = {
         body: 'მაქვს გამოცდილება მსხვილი სახელმწიფო და კორპორაციული პლატფორმების დიზაინში, სადაც ბევრი მონაცემი და რთული სტრუქტურაა თავმოყრილი. მთავარი ამოცანაა, ეს ინფორმაცია ნებისმიერი მომხმარებლისთვის მარტივი, სწრაფად მოძებნადი და გასაგები გახდეს - იქნება ეს ინტერაქტიული რუკები, კატალოგები, თუ დეშბორდები',
       },
       {
-        title: 'საინფორმაციო ვებგვერდები (AI-Powered)',
+        title: 'AI-ზე დაფუძნებული ვებგვერდები და MVP',
         body: 'თანამედროვე AI ინსტრუმენტების გამოყენებით სწრაფად და ეფექტურად ვაწყობ საინფორმაციო ვებ-გვერდებს, ლენდინგებსა და MVP პლატფორმებს. ეს საშუალებას გაძლევთ დიზაინიდან პირდაპირ მომუშავე, სწრაფ და ყველა მოწყობილობაზე მორგებულ საიტზე გადახვიდეთ ზედმეტი დროისა და რესურსის ხარჯვის გარეშე',
       },
       {
@@ -216,7 +216,7 @@ const ka: Content = {
   },
   contact: {
     title: 'გაქვს პროექტი?',
-    availability: 'მზად ვარ ახალი გამოწვევებისთვის',
+    availability: 'ვიღებ ახალ პროექტებს',
     message:
       'მოკლედ მომწერე, რა გჭირდება - ახალი ვებგვერდი, რედიზაინი, რეკლამა თუ ბეჭდური მასალა. 24 საათში გიპასუხებ.',
     copy: 'მისამართის კოპირება',
@@ -249,13 +249,13 @@ const ka: Content = {
         ],
       },
       {
-        title: 'Meta Ads ედვერთაიზერი',
+        title: 'Meta Ads სპეციალისტი',
         company: 'სტომატოლოგიური კლინიკა Dento-Art',
         period: 'ნოემბერი 2024 - დღემდე',
         text: '$30K+ სარეკლამო ბიუჯეტის მართვა: 27,000+ ლიდი ($1.06 CPA) და 15.9M+ ჩვენება ($1.82 CPM)',
       },
       {
-        title: 'UI/UX დიზაინერი & კონტენტ მენეჯერი',
+        title: 'UI/UX დიზაინერი და კონტენტ მენეჯერი',
         company: 'დავით ბეჟუაშვილის განათლების ფონდი (DBEF)',
         period: 'ნოემბერი 2023 - დღემდე',
         text: 'ვებგვერდის სრული რედიზაინი, კონტენტის მართვა და გამოქვეყნება როგორც პლატფორმაზე, ისე სოციალურ მედიაში',
@@ -319,7 +319,7 @@ const ka: Content = {
 const en: Content = {
   meta: META.en,
   nav: { work: 'Work', services: 'Services', contact: 'Contact' },
-  header: { cv: 'CV', switchLang: 'KA', themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme' },
+  header: { cv: 'CV', switchLang: 'KA', themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme', skip: 'Skip to content' },
   hero: {
     role: 'Product & UI/UX Designer',
     firstName: 'Otar',
@@ -343,7 +343,7 @@ const en: Content = {
     title: 'Selected Work',
     description: 'Products built for real users',
     live: 'Live',
-    private: 'Not public yet',
+    private: 'In development',
     projects: [
       {
         id: 'nsdi',
@@ -370,10 +370,10 @@ const en: Content = {
         title: 'Reblaze Mobile App',
         category: 'UX Research, UI Design',
         period: '2025 - 2026',
-        description: 'Complete UI design of the mobile app, covering every screen and state.',
+        description: 'Complete UI design of the mobile app, covering every screen and state. The design is done and the app is in development: screens are available on request.',
         image: reblazeImg,
         status: 'private',
-        action: { label: 'Request access', href: requestAccess('Reblaze - access request'), kind: 'mail' },
+        action: { label: 'Request screens', href: requestAccess('Reblaze - screens request'), kind: 'mail' },
       },
       {
         id: 'sabado',
@@ -435,7 +435,7 @@ const en: Content = {
   },
   contact: {
     title: 'Have a project?',
-    availability: 'Open to new challenges',
+    availability: 'Taking on new projects',
     message:
       "Tell me briefly what you need: a new website, a redesign, ads, or print materials. I'll get back to you within 24 hours.",
     copy: 'Copy address',
